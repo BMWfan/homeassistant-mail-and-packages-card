@@ -57,13 +57,19 @@ jobs:
             echo "exists=true" >> "$GITHUB_OUTPUT"
             echo "Tag ${TAG} already exists. Skipping release creation."
           else
+            status=$?
+            # Only exit 2 proves the tag was absent. An unavailable remote is inconclusive.
+            if [ "$status" -ne 2 ]; then
+              echo "::error::Could not verify the release tag"
+              exit "$status"
+            fi
             echo "exists=false" >> "$GITHUB_OUTPUT"
             echo "Tag ${TAG} does not exist yet. Creating release."
           fi
 
       - name: Create GitHub Release
         if: steps.tag_check.outputs.exists == 'false'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
