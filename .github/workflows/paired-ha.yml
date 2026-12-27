@@ -21,6 +21,16 @@ jobs:
         with:
           node-version: 22.21.1
           cache: npm
+      - name: Check paired Core version against the native launcher pin
+        id: core
+        run: |
+          image=$(docker compose -p spec003 -f tests/paired/compose.yaml config --images)
+          core=$(node -p "require('./tests/paired/versions.json').ha_core")
+          if [[ ! "$core" =~ ^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$ || "$image" != "ghcr.io/home-assistant/home-assistant:$core" ]]; then
+            echo "::error::Align tests/paired/compose.yaml and tests/paired/versions.json"
+            exit 1
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
       - run: npm ci && npm run ci
       - run: npx playwright install --with-deps chromium
       - name: Prepare fresh config and pinned companion
@@ -61,10 +71,12 @@ jobs:
           '
       - name: Collect sanitized runtime evidence
         if: always()
+        env:
+          HA_IMAGE: ${{ steps.core.outputs.image }}
         run: |
           mkdir -p tests/paired/artifacts
           docker compose -p spec003 -f tests/paired/compose.yaml logs --no-color > tests/paired/artifacts/ha.log
-          docker image inspect ghcr.io/home-assistant/home-assistant:2026.12.2 --format '{{json .RepoDigests}}' > tests/paired/artifacts/image-digests.json
+          docker image inspect "$HA_IMAGE" --format '{{json .RepoDigests}}' > tests/paired/artifacts/image-digests.json
           cp tests/paired/runtime/provenance.json tests/paired/artifacts/ || true
           cp tests/paired/runtime/config/companion-results.xml tests/paired/artifacts/ || true
       - name: Remove disposable containers and volumes
