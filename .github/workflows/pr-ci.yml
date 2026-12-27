@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -15,6 +16,14 @@ concurrency:
 
 jobs:
   quality:
+    # The isolated ADF check handles only the exact draft. Full CI runs on review.
+    if: >-
+      !(github.repository_id == '1252565441' && github.repository_owner_id == '5577540' &&
+      github.event.pull_request.head.repo.id == 1252565441 && github.base_ref == 'master' &&
+      github.head_ref == 'adf/update-0cca8228aab60c9422c0' &&
+      github.event.pull_request.user.type == 'Bot' &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.changed_files == 1)
     runs-on: ${{ fromJSON((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.actor == 'BMWfan' && github.ref == 'refs/heads/master' && '["self-hosted","Linux","X64","vps","rootless"]' || '["ubuntu-latest"]') }}
     steps:
       - name: Check out repository
@@ -36,6 +45,14 @@ jobs:
         run: git diff --exit-code -- dist/Home-Assistant-Mail-And-Packages-Custom-Card.js
 
   smoke:
+    # The isolated ADF check handles only the exact draft. Full CI runs on review.
+    if: >-
+      !(github.repository_id == '1252565441' && github.repository_owner_id == '5577540' &&
+      github.event.pull_request.head.repo.id == 1252565441 && github.base_ref == 'master' &&
+      github.head_ref == 'adf/update-0cca8228aab60c9422c0' &&
+      github.event.pull_request.user.type == 'Bot' &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.changed_files == 1)
     runs-on: ${{ fromJSON((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.actor == 'BMWfan' && github.ref == 'refs/heads/master' && '["self-hosted","Linux","X64","vps","rootless"]' || '["ubuntu-latest"]') }}
     needs: quality
     timeout-minutes: 30
