@@ -36,7 +36,7 @@ Ubuntu hosted runner for PRs and manual dispatch. It also runs the companion
 pytest suite inside the pinned HA/Python image using the companion's canonical
 `tox -e py314` gate, including its dependency and audit checks. It has read-only repository
 permissions, no secrets, no production URLs and no release/deployment actions.
-The image is pinned to Core 2026.12.2; CI records its resolved digest and actual
+The image is pinned to Core 2026.12.3; CI records its resolved digest and actual
 frontend requirement rather than assuming a frontend version. The card is the
 checked-out PR commit; `versions.json` records its prerequisite PR #21 revision
 and the companion revision (the canonical renamed repository and merged feature
@@ -100,7 +100,7 @@ virtual environment. Use a **new runtime directory**, then:
 ```sh
 python3 tests/paired/prepare.py --local
 uv venv --python 3.14 tests/paired/runtime/venv
-uv pip install --python tests/paired/runtime/venv/bin/python homeassistant==2026.12.2
+uv pip install --python tests/paired/runtime/venv/bin/python homeassistant==2026.12.3
 # Keep this process in a dedicated terminal; stop it after the browser tests.
 tests/paired/runtime/venv/bin/python tests/paired/run-native.py
 # In another terminal, immediately onboard and run the tests:
