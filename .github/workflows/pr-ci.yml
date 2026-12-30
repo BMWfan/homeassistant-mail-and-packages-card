@@ -67,9 +67,11 @@ jobs:
           test "$(id -un)" = github-runner
           test ! -w /var/run/docker.sock
           docker info --format '{{json .SecurityOptions}}' | grep -F '"name=rootless"'
+          # The image ships the browsers for exactly one Playwright version.
+          playwright="$(python3 -c 'import json; print(json.load(open("package-lock.json"))["packages"]["node_modules/@playwright/test"]["version"])')"
           docker run --rm --init --shm-size=512m --memory=2g \
             -v "$GITHUB_WORKSPACE:/src:ro" \
-            mcr.microsoft.com/playwright:v1.65.0-noble \
+            "mcr.microsoft.com/playwright:v${playwright}-noble" \
             bash -ec 'mkdir -p /tmp/project && cp -a /src/. /tmp/project/ && cd /tmp/project && npm ci && npm run test:smoke'
       - name: Set up Node.js
         if: runner.environment != 'self-hosted'
