@@ -76,6 +76,9 @@ jobs:
             /tmp/spec003-tests/bin/pip install tox==4.32.0
             cp -R /suite /tmp/spec003-suite
             cd /tmp/spec003-suite
+            # anyio 4.17 leaves a worker thread behind that the HA fixtures reject.
+            echo "anyio<4.17" > /tmp/spec003-constraints.txt
+            export PIP_CONSTRAINT=/tmp/spec003-constraints.txt
             /tmp/spec003-tests/bin/python -m tox -e py314 -- --junitxml=/config/companion-results.xml
           '
       - name: Collect sanitized runtime evidence
