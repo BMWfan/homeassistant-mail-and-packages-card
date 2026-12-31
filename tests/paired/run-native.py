@@ -5,6 +5,7 @@ trial or bind failure may change this test process to an all-interface listener.
 """
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -33,13 +34,21 @@ def prepare_http(config):
     http_config._DEFAULT_CONFIG_LEGACY_PORT = dict(stable)
 
 
+def pinned_core(compose):
+    """Return the Core version of the paired image, the single source for it."""
+    match = re.search(r"^\s*image: ghcr\.io/home-assistant/home-assistant:(\d{4}\.\d{1,2}\.\d+)$",
+                      compose.read_text(), re.MULTILINE)
+    if not match:
+        raise RuntimeError("compose.yaml must pin an exact Core version")
+    return match[1]
+
+
 def main():
     from homeassistant.const import __version__
     from homeassistant.__main__ import main as ha_main
 
     here = Path(__file__).resolve().parent
-    versions = json.loads((here / "versions.json").read_text())
-    if __version__ != versions["ha_core"]:
+    if __version__ != pinned_core(here / "compose.yaml"):
         raise RuntimeError("Native HA must match the pinned Core version")
     config = here / "runtime/config"
     prepare_http(config)
