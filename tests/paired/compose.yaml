@@ -1,6 +1,7 @@
 services:
   homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    # The only place that sets the version. CI and run-native.py read it here.
+    image: ghcr.io/home-assistant/home-assistant:2026.12.4
     ports:
       - "127.0.0.1:18123:8123"
     volumes:

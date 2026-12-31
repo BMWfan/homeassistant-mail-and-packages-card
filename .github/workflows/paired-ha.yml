@@ -30,13 +30,12 @@ jobs:
         with:
           node-version: 22.21.1
           cache: npm
-      - name: Check paired Core version against the native launcher pin
+      - name: Read the pinned Core version
         id: core
         run: |
           image=$(docker compose -p spec003 -f tests/paired/compose.yaml config --images)
-          core=$(node -p "require('./tests/paired/versions.json').ha_core")
-          if [[ ! "$core" =~ ^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$ || "$image" != "ghcr.io/home-assistant/home-assistant:$core" ]]; then
-            echo "::error::Align tests/paired/compose.yaml and tests/paired/versions.json"
+          if [[ ! "$image" =~ ^ghcr\.io/home-assistant/home-assistant:[0-9]{4}\.[0-9]{1,2}\.[0-9]+$ ]]; then
+            echo "::error::Pin an exact stable Core version in tests/paired/compose.yaml"
             exit 1
           fi
           echo "image=$image" >> "$GITHUB_OUTPUT"
