@@ -1,6 +1,6 @@
 # Mail and Packages Card
 
-Eine moderne Sendungslisten-Karte für die [Mail and Packages](https://github.com/BMWfan/Home-Assistant-Mail-And-Packages) Integration.
+Eine moderne Sendungslisten-Karte für die [Mail and Packages](https://github.com/BMWfan/homeassistant-mail-and-packages-integration) Integration.
 
 <img src="img/card-preview.png" alt="Kartenvorschau: Sendungsliste mit Zustellcode, Fahrerfoto und Briefvorschau" width="470" />
 
@@ -21,11 +21,6 @@ type: custom:mail-and-packages-card
 
 ## Installation
 
-Ressource einbinden (bei HACS automatisch), danach Browser hart neu laden (Strg+Umschalt+R):
+Follow the [HACS instructions](https://github.com/BMWfan/homeassistant-mail-and-packages-card#hacs) to install a compatible integration (version 0.6.0 or later) and add this repository as a **Dashboard**. A prerelease of the integration may be required.
 
-```
-url: /local/Home-Assistant-Mail-And-Packages-Custom-Card.js
-type: module
-```
-
-Voraussetzung: Mail and Packages Integration **v0.6.0 oder neuer**. Details und Optionen: siehe README.
+For HACS, keep a single module at `/hacsfiles/homeassistant-mail-and-packages-card/Home-Assistant-Mail-And-Packages-Custom-Card.js`. For a manual installation only, use `/local/Home-Assistant-Mail-And-Packages-Custom-Card.js`. Reload the browser after updating.
