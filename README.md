@@ -1,6 +1,6 @@
 # Mail and Packages Card
 
-A modern shipment-list card for the [Mail and Packages](https://github.com/BMWfan/Home-Assistant-Mail-And-Packages) integration.
+A modern shipment-list card for the [Mail and Packages](https://github.com/BMWfan/homeassistant-mail-and-packages-integration) integration.
 
 <img src="img/card-preview.png" alt="Card preview: shipment list with delivery code, driver photo and letter previews (top), empty state (bottom)" width="470" />
 
@@ -48,8 +48,9 @@ universal: sensor.my_renamed_universal_sensor
 
 ### HACS
 
-- Add `https://github.com/BMWfan/Home-Assistant-Mail-And-Packages-Custom-Card` as a custom repository (type **Dashboard**)
+- Add `https://github.com/BMWfan/homeassistant-mail-and-packages-card` as a custom repository (type **Dashboard**)
 - Install "Mail and Packages Custom Card"
+- For manually managed resources, use `/hacsfiles/homeassistant-mail-and-packages-card/Home-Assistant-Mail-And-Packages-Custom-Card.js` as a JavaScript module. Avoid duplicate resources.
 - Hard-refresh the browser after updates (Ctrl+Shift+R)
 
 ### Manual
@@ -64,7 +65,7 @@ type: module
 ### Docker Compose dev setup (paired with the integration repo)
 
 For local development against a disposable HA instance (no HAOS/Supervisor),
-the [integration repo](https://github.com/BMWfan/Home-Assistant-Mail-And-Packages)'s
+the [integration repo](https://github.com/BMWfan/homeassistant-mail-and-packages-integration)'s
 `docker-compose.yml` (on its own `feature/docker-devcontainer` branch) bind-mounts
 this repo's `dist/` directory read-only into the container's `www/` folder. Clone
 both repos as siblings (or set `CARD_DIST_PATH` — see that repo's `.env.example`),

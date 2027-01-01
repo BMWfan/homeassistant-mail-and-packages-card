@@ -1,6 +1,6 @@
 # Mail and Packages Card
 
-Eine moderne Sendungslisten-Karte für die [Mail and Packages](https://github.com/BMWfan/Home-Assistant-Mail-And-Packages) Integration.
+Eine moderne Sendungslisten-Karte für die [Mail and Packages](https://github.com/BMWfan/homeassistant-mail-and-packages-integration) Integration.
 
 <img src="img/card-preview.png" alt="Kartenvorschau: Sendungsliste mit Zustellcode, Fahrerfoto und Briefvorschau" width="470" />
 
