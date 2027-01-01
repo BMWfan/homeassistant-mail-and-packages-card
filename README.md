@@ -48,6 +48,8 @@ universal: sensor.my_renamed_universal_sensor
 
 ### HACS
 
+Install [Mail and Packages](https://github.com/BMWfan/homeassistant-mail-and-packages-integration#installation) as a custom **Integration** first. This card requires integration version **0.6.0 or later**. The stable download `v0.5.4-test51` is too old for the card. If no compatible stable version is available and you accept prerelease risks, enable prereleases for the integration in HACS, download a compatible build such as [v0.6.2-test89](https://github.com/BMWfan/homeassistant-mail-and-packages-integration/releases/tag/v0.6.2-test89), then restart Home Assistant.
+
 - Add `https://github.com/BMWfan/homeassistant-mail-and-packages-card` as a custom repository (type **Dashboard**)
 - Install "Mail and Packages Custom Card"
 - For manually managed resources, use `/hacsfiles/homeassistant-mail-and-packages-card/Home-Assistant-Mail-And-Packages-Custom-Card.js` as a JavaScript module. Avoid duplicate resources.
