@@ -11,6 +11,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    # ESLint and its rule set share a major version and have to move together.
+    groups:
+      eslint:
+        patterns: ["eslint", "@eslint/*"]
   - package-ecosystem: "docker-compose"
     directory: "/tests/paired"
     schedule:
